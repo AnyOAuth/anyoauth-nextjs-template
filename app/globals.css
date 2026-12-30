@@ -1,13 +1,13 @@
 :root {
-  --bg: #f5f7fb;
+  --bg: #fbfbff;
   --surface: #ffffff;
-  --surface-soft: #f8fafc;
+  --surface-soft: #f8f8fc;
   --text: #0f172a;
-  --muted: #64748b;
-  --border: #e2e8f0;
-  --accent: #4f46e5;
-  --accent-strong: #4338ca;
-  --accent-soft: #eef2ff;
+  --muted: #656b8a;
+  --border: #e8eaed;
+  --accent: #6363f1;
+  --accent-strong: #5757df;
+  --accent-soft: #f0efff;
   --danger: #b91c1c;
   --danger-soft: #fef2f2;
   --success: #047857;
@@ -176,13 +176,70 @@ textarea:focus {
 /* ---------- Landing ---------- */
 
 .landing {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
   min-height: 100vh;
   display: flex;
   flex-direction: column;
   background:
-    radial-gradient(900px 500px at 85% -10%, rgba(79, 70, 229, 0.14), transparent 65%),
-    radial-gradient(700px 400px at 0% 20%, rgba(14, 165, 233, 0.08), transparent 60%),
-    #f8fafc;
+    radial-gradient(900px 520px at 82% -8%, rgba(99, 99, 241, 0.16), transparent 65%),
+    radial-gradient(720px 440px at 0% 18%, rgba(54, 135, 183, 0.1), transparent 62%),
+    linear-gradient(180deg, #ffffff 0%, #f8f7ff 55%, #ffffff 100%);
+}
+
+.landing::before,
+.landing::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: url('/backgrounds/hero-wave.webp') center / cover no-repeat;
+  opacity: 0.95;
+  will-change: transform;
+}
+
+.landing::before {
+  top: -160px;
+  height: 700px;
+  transform: scaleY(-1);
+  mask-image: linear-gradient(to bottom, transparent, black 22%, black 85%, transparent);
+  animation: anyoauth-flow-top 26s ease-in-out infinite alternate;
+}
+
+.landing::after {
+  bottom: -50px;
+  height: 580px;
+  background-image: url('/backgrounds/mid-waves.webp');
+  mask-image: linear-gradient(to bottom, transparent, black 18%, black 76%, transparent);
+  animation: anyoauth-flow-bottom 30s ease-in-out infinite alternate;
+}
+
+@keyframes anyoauth-flow-top {
+  from {
+    transform: scaleY(-1) translate3d(-1.5%, 0, 0) scale(1.02);
+  }
+  to {
+    transform: scaleY(-1) translate3d(1.5%, 2%, 0) scale(1.06);
+  }
+}
+
+@keyframes anyoauth-flow-bottom {
+  from {
+    transform: translate3d(1.5%, 0, 0) scale(1.02);
+  }
+  to {
+    transform: translate3d(-1.5%, -2%, 0) scale(1.06);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .landing::before,
+  .landing::after {
+    animation: none;
+  }
 }
 
 .landing-nav {
@@ -193,6 +250,32 @@ textarea:focus {
   width: 100%;
   margin: 0 auto;
   padding: 22px 24px;
+}
+
+.landing-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.sidebar-links {
+  display: flex;
+  gap: 8px;
+}
+
+.sidebar-links .btn {
+  flex: 1;
+  justify-content: center;
+}
+
+.sidebar-links .btn-secondary {
+  background: rgba(148, 163, 184, 0.12);
+  border-color: rgba(148, 163, 184, 0.24);
+  color: #e2e8f0;
+}
+
+.sidebar-links .btn-secondary:hover {
+  background: rgba(148, 163, 184, 0.2);
 }
 
 .brand,
@@ -217,7 +300,7 @@ textarea:focus {
   width: 32px;
   height: 32px;
   border-radius: 9px;
-  background: linear-gradient(135deg, #4f46e5, #0ea5e9);
+  background: linear-gradient(135deg, #8a5bdc, #6363f1 48%, #3687b7);
   color: #fff;
   font-size: 12px;
   font-weight: 800;
@@ -480,8 +563,34 @@ textarea:focus {
 }
 
 .main {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
   padding: 32px 36px 56px;
   min-width: 0;
+  background:
+    radial-gradient(820px 480px at 100% 0%, rgba(99, 99, 241, 0.1), transparent 64%),
+    radial-gradient(680px 420px at 0% 100%, rgba(54, 135, 183, 0.08), transparent 60%),
+    linear-gradient(180deg, #fbfbff 0%, #f6f6fd 100%);
+}
+
+.main::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 -120px 0;
+  height: 520px;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.55;
+  background: url('/backgrounds/mid-waves.webp') center / cover no-repeat;
+  mask-image: linear-gradient(to bottom, transparent, black 30%, black 80%, transparent);
+  animation: anyoauth-flow-bottom 30s ease-in-out infinite alternate;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .main::after {
+    animation: none;
+  }
 }
 
 .page-header {

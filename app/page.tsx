@@ -11,12 +11,15 @@ export default async function Home({ searchParams }: HomeProps) {
   return (
     <div className="landing">
       <header className="landing-nav">
-        <div className="brand">
+        <a className="brand" href="https://anyoauth.com" target="_blank" rel="noreferrer">
           <span className="brand-mark">AO</span>
           <span>AnyOAuth Starter</span>
-        </div>
-        <div>
-          <a className="btn btn-ghost btn-small" href="https://anyoauth.com/docs/" target="_blank" rel="noreferrer">
+        </a>
+        <div className="landing-actions">
+          <a className="btn btn-secondary btn-small" href="https://anyoauth.com" target="_blank" rel="noreferrer">
+            AnyOAuth
+          </a>
+          <a className="btn btn-primary btn-small" href="https://anyoauth.com/docs/" target="_blank" rel="noreferrer">
             Docs
           </a>
         </div>
@@ -90,6 +93,10 @@ wrangler.jsonc             # Worker + D1 binding`}</pre>
         <span>Built with</span>
         <a href="https://anyoauth.com" target="_blank" rel="noreferrer">
           AnyOAuth
+        </a>
+        <span>·</span>
+        <a href="https://anyoauth.com/docs/" target="_blank" rel="noreferrer">
+          Docs
         </a>
         <span>·</span>
         <Link href="/dashboard">Open dashboard</Link>

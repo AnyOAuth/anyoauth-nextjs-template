@@ -19,6 +19,14 @@ export default async function DashboardLayout({ children }: { children: ReactNod
           <span className="brand-mark">AO</span>
           <span>AnyOAuth Starter</span>
         </Link>
+        <div className="sidebar-links">
+          <a className="btn btn-primary btn-small" href="https://anyoauth.com" target="_blank" rel="noreferrer">
+            AnyOAuth
+          </a>
+          <a className="btn btn-secondary btn-small" href="https://anyoauth.com/docs/" target="_blank" rel="noreferrer">
+            Docs
+          </a>
+        </div>
         <DashboardNav />
         <div className="sidebar-footer">
           <div className="user-chip">
