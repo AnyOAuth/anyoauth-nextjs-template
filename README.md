@@ -1,5 +1,7 @@
 # AnyOAuth Next.js template
 
+Repository: <https://github.com/AnyOAuth/anyoauth-nextjs-template>
+
 A full-stack Next.js 16 App Router starter with AnyOAuth login and a working dashboard for
 **users, projects and API keys**. It runs on Cloudflare Workers with D1, built with OpenNext.
 
@@ -39,9 +41,12 @@ them create projects and issue API keys.
    ANYOAUTH_CLIENT_SECRET=...
    ```
 
-3. Install dependencies, initialize the local D1 database and start the dev server:
+3. Clone the repository, install dependencies, initialize the local D1 database and start the dev
+   server:
 
    ```sh
+   git clone https://github.com/AnyOAuth/anyoauth-nextjs-template.git
+   cd anyoauth-nextjs-template
    npm install
    npm run db:init
    npm run dev

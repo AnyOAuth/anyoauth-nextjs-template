@@ -2,6 +2,11 @@
   "name": "anyoauth-nextjs-template",
   "version": "0.1.0",
   "private": true,
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/AnyOAuth/anyoauth-nextjs-template.git"
+  },
+  "homepage": "https://anyoauth.com/docs/integrations/nextjs-template/",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
