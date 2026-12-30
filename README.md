@@ -1,6 +1,7 @@
 # AnyOAuth Next.js template
 
 Repository: <https://github.com/AnyOAuth/anyoauth-nextjs-template>
+Hosted demo: <https://nextjs-template.anyoauth.com>
 
 A full-stack Next.js 16 App Router starter with AnyOAuth login and a working dashboard for
 **users, projects and API keys**. It runs on Cloudflare Workers with D1, built with OpenNext.
@@ -93,6 +94,14 @@ npm run deploy     # build + deploy the Worker with OpenNext
    npx wrangler secret put ANYOAUTH_CLIENT_SECRET
    npm run deploy
    ```
+
+The hosted demo uses `wrangler.demo.jsonc` (Worker `anyoauth-nextjs-template-demo`, D1
+`anyoauth-nextjs-template-demo`, custom domain `nextjs-template.anyoauth.com`):
+
+```sh
+npx opennextjs-cloudflare build
+npx wrangler deploy --config wrangler.demo.jsonc
+```
 
 ## Project structure
 
