@@ -64,7 +64,7 @@ The `DB` binding is read through `getCloudflareContext()`; `initOpenNextCloudfla
 npm run dev        # next dev on http://localhost:3000
 npm run build      # production Next.js build
 npm run typecheck  # tsc --noEmit
-npm test           # node:test auth and validation tests
+npm test           # node:test auth, validation and API route tests (14 tests)
 npm run db:init    # apply migrations/0001_init.sql to the local D1 database
 npm run preview    # build + preview the Worker locally with OpenNext
 npm run deploy     # build + deploy the Worker with OpenNext
@@ -116,6 +116,7 @@ components/                         # client forms and nav
 lib/
   auth.mjs                          # createAuth with onLogin -> D1
   db.mjs                            # D1 users / projects / api_keys queries
+  project-routes.mjs                # project and API-key route handlers (tested with a fake D1)
   session.ts                        # requireProfile() for server components
   validation.mjs                    # slug and input validation
 migrations/0001_init.sql            # D1 schema
@@ -129,4 +130,6 @@ wrangler.jsonc                      # Worker + DB binding
   add an explicit account-linking flow instead of merging profiles.
 - API keys are stored as SHA-256 hashes and never returned again after creation.
 - Every project route checks `owner_id`; do not assume a client-supplied owner.
+- The API route handlers in `lib/project-routes.mjs` are covered by `test/api.test.mjs`
+  (authentication, CRUD, ownership, key hashing/revocation) against an in-memory D1 stand-in.
 - The auth route must stay dynamic (`force-dynamic`); do not statically pre-render `/api/auth/*`.
