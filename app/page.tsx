@@ -10,6 +10,9 @@ export default async function Home({ searchParams }: HomeProps) {
 
   return (
     <div className="landing">
+      <a className="skip-link" href="#main">
+        Skip to content
+      </a>
       <header className="landing-nav">
         <a className="brand" href="https://anyoauth.com" target="_blank" rel="noreferrer">
           <span className="brand-mark">AO</span>
@@ -25,7 +28,7 @@ export default async function Home({ searchParams }: HomeProps) {
         </div>
       </header>
 
-      <main className="hero">
+      <main id="main" className="hero" tabIndex={-1}>
         <div>
           <span className="eyebrow">Next.js 16 · Cloudflare Workers · D1</span>
           <h1>Sign-in, users, projects and API keys — ready on day one.</h1>
@@ -48,17 +51,17 @@ export default async function Home({ searchParams }: HomeProps) {
 
         <div className="hero-panel" aria-label="Template structure">
           <div className="code-card">
-            <div className="code-card-head">app/</div>
+            <div className="code-card-head">template structure</div>
             <pre>{`app/
-  api/auth/[...anyoauth]   # login, callback, profile, logout
-  api/projects             # REST for the dashboard
-  dashboard/               # overview, users, projects, settings
-  page.tsx                 # landing + sign in
+  api/auth/[...anyoauth]  # managed login + logout
+  api/projects/           # project REST + API keys
+  dashboard/              # users, projects, keys
+  page.tsx                # landing + sign in
 lib/
-  auth.mjs                 # AnyOAuth managed handler
-  db.mjs                   # D1 users, projects, api_keys
+  auth.mjs                # AnyOAuth handler
+  db.mjs                  # D1 queries
 migrations/0001_init.sql
-wrangler.jsonc             # Worker + D1 binding`}</pre>
+wrangler.jsonc            # Worker + D1 binding`}</pre>
           </div>
         </div>
       </main>

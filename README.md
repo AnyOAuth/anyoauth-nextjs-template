@@ -64,7 +64,7 @@ The `DB` binding is read through `getCloudflareContext()`; `initOpenNextCloudfla
 npm run dev        # next dev on http://localhost:3000
 npm run build      # production Next.js build
 npm run typecheck  # tsc --noEmit
-npm test           # node:test auth, validation and API route tests (14 tests)
+npm test           # node:test auth, validation, API route and landing tests (17 tests)
 npm run db:init    # apply migrations/0001_init.sql to the local D1 database
 npm run preview    # build + preview the Worker locally with OpenNext
 npm run deploy     # build + deploy the Worker with OpenNext
@@ -133,3 +133,5 @@ wrangler.jsonc                      # Worker + DB binding
 - The API route handlers in `lib/project-routes.mjs` are covered by `test/api.test.mjs`
   (authentication, CRUD, ownership, key hashing/revocation) against an in-memory D1 stand-in.
 - The auth route must stay dynamic (`force-dynamic`); do not statically pre-render `/api/auth/*`.
+- Landing-page checks in `test/landing.test.mjs` guard the skip link, focus styles, copy and code
+  card line length so the hero stays readable without horizontal scrolling.
